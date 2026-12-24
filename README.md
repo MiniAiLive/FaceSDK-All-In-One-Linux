@@ -1,3 +1,11 @@
+# MiniAiLive All-in-One Face SDK for Linux
+
+**Fully on-premise facial biometric SDK for Linux.** The SDK brings together face recognition, face liveness detection, and face attribute analysis in one Linux Server integration.
+
+## Quick start
+
+- [ ] Download the [Latest Full Code SDK (recommended)](https://drive.google.com/file/d/1q6yboTIeCX-UeOq-blvqTLYDYGLcw8q8/view?usp=drive_link).
+
 # MiniAiLive Face Server: VPS Install and Usage Guide
 
 Package: `miniailive-server_3.0.0_amd64.deb`
