@@ -1,252 +1,256 @@
-<div align="center">
-   <h1>Face Recognition Linux SDK</h1>
-   <img src=https://miniai.live/wp-content/uploads/2024/02/logo_name-1-768x426-1.png alt="MiniAiLive Logo"
-   width="300">
-</div>
+# MiniAiLive Face Server: VPS Install and Usage Guide
 
-## Welcome to the [MiniAiLive](https://www.miniai.live/)!
-Check the likelihood that two faces belong to the same person. You will get a confidence score and thresholds to evaluate the similarity. Feel free to use our MiniAI Face Recognition Linux SDK.
+Package: `miniailive-server_3.0.0_amd64.deb`
 
-> **Note**
->
-> - Our SDK is fully on-premise, processing all happens on hosting server and no data leaves server.
-## If you want to try with Docker, please go to [Here](https://github.com/MiniAiLive/FaceRecognition-Docker)
-## Table of Contents
+This installs a face recognition and liveness server that runs in the background and starts on boot. Follow Part 1 in order. Part 2 shows how to use it.
 
-- [Installation Guide](#installation-guide)
-- [API Details](#api-details)
-- [Gradio Demo](#gradio-demo)
-- [Python Test API Example](#python-test-api-example)
+## Before you start
 
-## FaceSDK Installation Guide
+You need:
 
-### Prerequisites
+- An Ubuntu VPS with an Intel/AMD (x86_64) processor
+- A user with `sudo` access
+- About 2 GB of free disk space (748 MB for the file, 779 MB installed)
+- The file `miniailive-server_3.0.0_amd64.deb`
 
-- Python 3.6+
-- Linux
-- CPU: 2 cores or more
-- RAM: 8 GB or more
+In the commands below, replace `user` with your VPS username and `VPS_IP` with its IP address.
 
-### Installation Steps
+---
 
-1. **Download the Face Recognition Linux Server Installer:**
+# Part 1: Install
 
-   Download the Server installer for your operating system from the following link:
-   
-   [Download the On-premise Server Installer](https://drive.google.com/file/d/1ZQbnV35oBgt2FMsqb4B8WFftj-F8mnJr/view?usp=drive_link)
+## Step 1. Upload the file to the VPS
 
-2. **Install the On-premise Server:**
+Run this on the computer that has the `.deb` file, from the folder it is in:
 
-   Run the installer and follow the on-screen instructions to complete the installation. Go to the Download folder and run this command.
-   ```sh
-   $ cd Download
-   $ sudo dpkg -i --force-overwrite MiniAiLive-FaceSDK-LinuxServer.deb
-   ```
-
-<div align="center">
-   <img src=https://github.com/user-attachments/assets/31c30a88-1ab0-40a3-9115-1be688f790c3 alt="MiniAiLive FaceSDK Installer">
-</div>
-   You can refer our Documentation here. https://docs.miniai.live
-
-3. **Request License and Update:**
-
-   You can generate the License Request file by using this command:
-   ```sh
-   $ cd /opt/miniai/face-rec-service
-   $ sudo ./MiRequest request /home/ubuntu/Download/trial_key.miq
-   ```
-<div align="center">
-   <img src=https://github.com/user-attachments/assets/392017fd-7c66-4a7d-86f5-b96d2f32ffed alt="MiniAiLive FaceSDK Installer">
-</div>
-   Then you can see the license request file on your directory, and send it to us via email or WhatsApp. We will send the license based on your Unique Request file, then you can upload the license file to allow to use. Refer the below images.
-   
-   ```sh
-   $ sudo ./MiRequest update /home/ubuntu/Download/trial_30.mis
-   ```
-<div align="center">
-   <img src=https://github.com/user-attachments/assets/e178e557-1ce2-4a59-9614-b49bd436cc62 alt="MiniAiLive FaceSDK Installer">
-</div>
-
-4. **Verify Installation:**
-
-   After installation, verify that the On-premise Server is correctly installed by using this command:
-   ```sh
-   $ systemctl list-units --state running
-   ```
-   If you can see 'Mini-facesvc.service', 'Mini-fdsvc.service', the server has been installed successfully. Refer the below image.
-<div align="center">
-   <img src=https://github.com/user-attachments/assets/8c170b6e-07db-49bb-9ec5-dbee7a051339 alt="MiniAiLive FaceSDK Installer">
-</div>
-
-## FaceSDK API Details
-
-### Endpoint
-
-- `POST http://127.0.0.1:8083/api/face_detect` Face Detection, Face Attributes API
-- `POST http://127.0.0.1:8083/api/face_detect_base64` Face Detection, Face Attributes API
-  
-- `POST http://127.0.0.1:8083/api/face_match` Face Matching API
-- `POST http://127.0.0.1:8083/api/face_match_base64` Face Matching API
-
-### Request
-
-- **URL:** `http://127.0.0.1:8083/api/face_detect`
-- **Method:** `POST`
-- **Form Data:**
-  - `image`: The image file (PNG, JPG, etc.) to be analyzed. This should be provided as a file upload.
-<img width="1049" alt="Screenshot 2024-07-16 at 5 12 01 AM" src="https://github.com/user-attachments/assets/e05be690-f474-4ad5-b800-ea64ee763461">
-
-- **URL:** `http://127.0.0.1:8083/api/face_detect_base64`
-- **Method:** `POST`
-- **Raw Data:**
-  - `JSON Format`:
-    {
-       "image": "--base64 image data here--"
-    }
-<img width="1049" alt="Screenshot 2024-07-16 at 5 11 34 AM" src="https://github.com/user-attachments/assets/70c50c55-3c39-4885-ab9f-8e0c34e525f0">
-
-### Response
-
-The API returns a JSON object with the recognized details from the input Face image. Here is an example response:
-   <div align="center">
-      <img src="https://github.com/user-attachments/assets/e05be690-f474-4ad5-b800-ea64ee763461" />
-   </div>
-
-## Gradio Demo
-
-We have included a Gradio demo to showcase the capabilities of our Face Recognition SDK. Gradio is a Python library that allows you to quickly create user interfaces for machine learning models.
-
-### How to Run the Gradio Demo
-
-1. **Install Gradio:**
-
-   First, you need to install Gradio. You can do this using pip:
-
-   ```sh
-   git clone https://github.com/MiniAiLive/FaceRecognition-Linux.git
-   pip install -r requirement.txt
-   cd gradio
-   ```
-2. **Run Gradio Demo:**
-   ```sh
-   python app.py
-   ```
-## Python Test API Example
-
-To help you get started with using the API, here is a comprehensive example of how to interact with the Face Recognition API using Python. You can use API with another language you want to use like C++, C#, Ruby, Java, Javascript, and more
-
-### Prerequisites
-
-- Python 3.6+
-- `requests` library (you can install it using `pip install requests`)
-
-### Example Script
-
-This example demonstrates how to send an image file to the API endpoint and process the response.
-
-```python
-import requests
-
-# URL of the web API endpoint
-url = 'http://127.0.0.1:8083/api/face_detect'
-
-# Path to the image file you want to send
-image_path = './test_image.jpg'
-
-# Read the image file and send it as form data
-files = {'image': open(image_path, 'rb')}
-
-try:
-    # Send POST request
-    response = requests.post(url, files=files)
-
-    # Check if the request was successful
-    if response.status_code == 200:
-        print('Request was successful!')
-        # Parse the JSON response
-        response_data = response.json()
-        print('Response Data:', response_data)
-    else:
-        print('Request failed with status code:', response.status_code)
-        print('Response content:', response.text)
-
-except requests.exceptions.RequestException as e:
-    print('An error occurred:', e)
+```bash
+scp miniailive-server_3.0.0_amd64.deb user@VPS_IP:~/
 ```
 
+## Step 2. Connect to the VPS
 
-## Request license
-Feel free to [Contact US](https://www.miniai.live/contact/) to get a trial License. We are 24/7 online on [WhatsApp](https://wa.me/+19162702374).
+```bash
+ssh user@VPS_IP
+```
 
+Run all the remaining steps on the VPS unless a step says otherwise.
 
-## Face & IDSDK Online Demo, Resources
-<div style="display: flex; justify-content: center; align-items: center;"> 
-   <table style="text-align: center;">
-      <tr>
-         <td style="text-align: center; vertical-align: middle;"><a href="https://github.com/MiniAiLive"><img src="https://miniai.live/wp-content/uploads/2024/10/new_git-1-300x67.png" style="height: 60px; margin-right: 5px;" title="GITHUB"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://huggingface.co/MiniAiLive"><img src="https://miniai.live/wp-content/uploads/2024/10/new_hugging-1-300x67.png" style="height: 60px; margin-right: 5px;" title="HuggingFace"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://demo.miniai.live"><img src="https://miniai.live/wp-content/uploads/2024/10/new_gradio-300x67.png" style="height: 60px; margin-right: 5px;" title="Gradio"/></a></td> 
-      </tr> 
-      <tr>
-         <td style="text-align: center; vertical-align: middle;"><a href="https://docs.miniai.live/"><img src="https://miniai.live/wp-content/uploads/2024/10/a-300x70.png" style="height: 60px; margin-right: 5px;" title="Documentation"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://www.youtube.com/@miniailive"><img src="https://miniai.live/wp-content/uploads/2024/10/Untitled-1-300x70.png" style="height: 60px; margin-right: 5px;" title="Youtube"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://play.google.com/store/apps/dev?id=5831076207730531667"><img src="https://miniai.live/wp-content/uploads/2024/10/googleplay-300x62.png" style="height: 60px; margin-right: 5px;" title="Google Play"/></a></td>
-      </tr>
-   </table>
-</div>
+## Step 3. Check the VPS
 
-## Our Products
+```bash
+uname -m
+df -h /
+```
 
-### Face Recognition SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [FaceRecognition-SDK-Docker](https://github.com/MiniAiLive/FaceRecognition-SDK-Docker) | 1:1 & 1:N Face Matching SDK |
-| 2 | [FaceRecognition-SDK-Windows](https://github.com/MiniAiLive/FaceRecognition-SDK-Windows) | 1:1 & 1:N Face Matching SDK |
-| 3 | [FaceRecognition-SDK-Linux](https://github.com/MiniAiLive/FaceRecognition-SDK-Linux) | 1:1 & 1:N Face Matching SDK |
-| 4 | [FaceRecognition-LivenessDetection-SDK-Android](https://github.com/MiniAiLive/FaceRecognition-LivenessDetection-SDK-Android) | 1:1 & 1:N Face Matching, 2D & 3D Face Passive Liveness Detection SDK |
-| 5 | [FaceRecognition-LivenessDetection-SDK-iOS](https://github.com/MiniAiLive/FaceRecognition-LivenessDetection-SDK-iOS) | 1:1 & 1:N Face Matching, 2D & 3D Face Passive Liveness Detection SDK |
-| 6 | [FaceRecognition-LivenessDetection-SDK-CPP](https://github.com/MiniAiLive/FaceRecognition-LivenessDetection-SDK-CPP) | 1:1 & 1:N Face Matching, 2D & 3D Face Passive Liveness Detection SDK |
-| 7 | [FaceMatching-SDK-Android](https://github.com/MiniAiLive/FaceMatching-SDK-Android) | 1:1 Face Matching SDK |
-| 8 | [FaceAttributes-SDK-Android](https://github.com/MiniAiLive/FaceAttributes-SDK-Android) | Face Attributes, Age & Gender Estimation SDK |
+`uname -m` must print `x86_64`. If it prints `aarch64`, stop: this package will not work on that VPS.
 
-### Face Liveness Detection SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [FaceLivenessDetection-SDK-Docker](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Docker) | 2D & 3D Face Passive Liveness Detection SDK |
-| 2 | [FaceLivenessDetection-SDK-Windows](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Windows) | 2D & 3D Face Passive Liveness Detection SDK |
-| 3 | [FaceLivenessDetection-SDK-Linux](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Linux) | 2D & 3D Face Passive Liveness Detection SDK |
-| 4 | [FaceLivenessDetection-SDK-Android](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Android) | 2D & 3D Face Passive Liveness Detection SDK |
-| 5 | [FaceLivenessDetection-SDK-iOS](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-iOS) | 2D & 3D Face Passive Liveness Detection SDK |
+## Step 4. Install
 
-### ID Document Recognition SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [ID-DocumentRecognition-SDK-Docker](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Docker) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
-| 2 | [ID-DocumentRecognition-SDK-Windows](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Windows) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
-| 3 | [ID-DocumentRecognition-SDK-Linux](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Linux) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
-| 4 | [ID-DocumentRecognition-SDK-Android](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Android) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
+```bash
+sudo apt update
+sudo apt install -y curl
+cd ~
+sudo apt install ./miniailive-server_3.0.0_amd64.deb
+```
 
-### ID Document Liveness Detection SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [ID-DocumentLivenessDetection-SDK-Docker](https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Docker) | ID Document Liveness Detection SDK |
-| 2 | [ID-DocumentLivenessDetection-SDK-Windows](https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Windows) | ID Document Liveness Detection SDK |
-| 3 | [ID-DocumentLivenessDetection-SDK-Linux](https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Linux) | ID Document Liveness Detection SDK |
+Keep the `./` before the file name. These two messages are normal:
 
-### Web & Desktop Demo
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [FaceRecognition-IDRecognition-Playground-Next.JS](https://github.com/MiniAiLive/FaceRecognition-IDRecognition-Playground-Next.JS) | FaceSDK & IDSDK Playground |
-| 2 | [FaceCapture-LivenessDetection-Next.JS](https://github.com/MiniAiLive/FaceCapture-LivenessDetection-Next.JS) | Face Capture, Face LivenessDetection, Face Attributes |
-| 3 | [FaceMatching-Windows-App](https://github.com/MiniAiLive/FaceMatching-Windows-App) | 1:1 Face Matching Windows Demo Application |
+- `The home dir ... can't be accessed`
+- `Download is performed unsandboxed as root`
 
-## About MiniAiLive
-[MiniAiLive](https://www.miniai.live/) is a leading AI solutions company specializing in computer vision and machine learning technologies. We provide cutting-edge solutions for various industries, leveraging the power of AI to drive innovation and efficiency.
+If apt says `libc6` is too old, the VPS needs a newer Ubuntu version.
 
-## Contact US
-For any inquiries or questions, please contact us on [WhatsApp](https://wa.me/+19162702374).
+## Step 5. Check that it is running
 
-<p align="center">
-<a target="_blank" href="https://t.me/@assam38"><img src="https://img.shields.io/badge/telegram-@MiniAiLive-blue.svg?logo=telegram" alt="www.miniai.live"></a>&emsp;
-<a target="_blank" href="https://wa.me/+15168245948"><img src="https://img.shields.io/badge/whatsapp-MiniAiLive-blue.svg?logo=whatsapp" alt="www.miniai.live"></a>&emsp;
-</p>
+```bash
+systemctl status miniailive-server
+```
+
+Look for `active (running)`, then press `q`. If it is not running, see [Troubleshooting](#troubleshooting).
+
+## Step 6. Get the device code
+
+```bash
+curl -s http://127.0.0.1:9092/api/v1/license/device-id
+```
+
+Example reply:
+
+```json
+{"device": "MAIMC.xxxxxxxx"}
+```
+
+If the connection is refused, wait 10 seconds and try again.
+
+## Step 7. Get a license key
+
+Send the full `MAIMC.` code to the person who gave you this package. You will get back a key that starts with `MAI1.`.
+
+The key works only on this VPS. A key from another machine will be rejected.
+
+## Step 8. Activate the key
+
+Replace `MAI1.your-key` with the real key:
+
+```bash
+curl -s -X POST http://127.0.0.1:9092/api/v1/license/activate \
+  -H 'Content-Type: text/plain' --data-binary 'MAI1.your-key'
+```
+
+The reply should contain `"activated": true`. The key is saved, so you only do this once.
+
+## Step 9. Confirm the license
+
+```bash
+curl -s http://127.0.0.1:9092/api/v1/health
+```
+
+Look for `"licensed": true`. The `recognition` and `liveness` values show which features the key includes.
+
+**The installation is finished.**
+
+---
+
+# Part 2: Use it
+
+## Option A: Web page
+
+The server accepts connections only from the VPS itself, so open a tunnel. Run this on **your own computer** and leave the window open:
+
+```bash
+ssh -L 9092:127.0.0.1:9092 user@VPS_IP
+```
+
+Then open <http://127.0.0.1:9092> in your browser. You can detect faces, compare two photos, check liveness, and add or identify people.
+
+## Option B: API
+
+Call the API from an application on the same VPS. The base address is:
+
+```
+http://127.0.0.1:9092
+```
+
+Send images as base64 text inside JSON. The examples use `photo.jpg` and `photo2.jpg` in the current folder.
+
+### Detect faces
+
+Returns face boxes, landmarks, age, gender, pose and quality.
+
+```bash
+echo "{\"image\":\"$(base64 -w0 photo.jpg)\"}" > body.json
+curl -s -X POST http://127.0.0.1:9092/api/detect \
+  -H 'Content-Type: application/json' --data-binary @body.json
+```
+
+### Compare two photos
+
+```bash
+echo "{\"image\":\"$(base64 -w0 photo.jpg)\",\"other\":\"$(base64 -w0 photo2.jpg)\"}" > body.json
+curl -s -X POST http://127.0.0.1:9092/api/verify \
+  -H 'Content-Type: application/json' --data-binary @body.json
+```
+
+`"matched": true` means a face in the first photo matches one in the second (score of 0.7 or higher).
+
+### Check liveness
+
+```bash
+echo "{\"image\":\"$(base64 -w0 photo.jpg)\"}" > body.json
+curl -s -X POST http://127.0.0.1:9092/api/liveness \
+  -H 'Content-Type: application/json' --data-binary @body.json
+```
+
+`"live": true` means every face in the photo looks like a real person (score of 0.6 or higher).
+
+### Add a person
+
+```bash
+echo "{\"name\":\"Ada\",\"image\":\"$(base64 -w0 photo.jpg)\"}" > body.json
+curl -s -X POST http://127.0.0.1:9092/api/enroll \
+  -H 'Content-Type: application/json' --data-binary @body.json
+```
+
+The reply includes the person's `id`. If the photo has several faces, the largest one is saved.
+
+### Identify a person
+
+Searches the people you have added.
+
+```bash
+echo "{\"image\":\"$(base64 -w0 photo.jpg)\"}" > body.json
+curl -s -X POST http://127.0.0.1:9092/api/identify \
+  -H 'Content-Type: application/json' --data-binary @body.json
+```
+
+For each face, `best` is the closest person. **Accept it only if its `matched` value is `true`**, because the closest person is returned even when the score is low.
+
+### List or remove people
+
+```bash
+# List everyone
+curl -s -X POST http://127.0.0.1:9092/api/gallery -d '{}'
+
+# Remove one person (use the id from the list)
+curl -s -X POST http://127.0.0.1:9092/api/forget -d '{"id":"a1b2c3d4"}'
+```
+
+`/api/clear` removes everyone and cannot be undone.
+
+### Handle errors
+
+Many errors come back with HTTP status 200, so always check the reply for an `error` field:
+
+| Error | Meaning |
+|---|---|
+| `NOT_LICENSED` | No valid key, or the key does not include this feature |
+| `NO_FACE` | No face found when adding a person |
+| `LICENSE_REJECTED` | The key is wrong or belongs to another machine |
+| `BAD_REQUEST` | The JSON or image could not be read (HTTP 400) |
+
+For the other calls, a photo with no face returns an empty `faces` list, not an error.
+
+---
+
+# Security
+
+- **Do not open port 9092 to the internet.** The API has no login. Use the SSH tunnel for the web page, and call the API from your own application on the VPS.
+- Enrolled faces are personal data. Get consent where the law requires it, and delete people you no longer need.
+
+# Manage the service
+
+| Task | Command |
+|---|---|
+| Restart | `sudo systemctl restart miniailive-server` |
+| Stop | `sudo systemctl stop miniailive-server` |
+| Start | `sudo systemctl start miniailive-server` |
+| Live logs (`Ctrl+C` to exit) | `sudo journalctl -u miniailive-server -f` |
+| Update | `sudo apt install ./miniailive-server_NEW-VERSION_amd64.deb` |
+| Uninstall, keep license and faces | `sudo apt remove miniailive-server` |
+| Uninstall and **delete everything** | `sudo apt purge miniailive-server` |
+
+**Change the port:** run `sudo nano /etc/default/miniailive-server`, edit `PORT=9092`, save, then restart the service.
+
+**Back up the license and faces:**
+
+```bash
+sudo tar czf ~/miniailive-backup.tar.gz -C /var/lib miniailive-server
+```
+
+# Troubleshooting
+
+Start with the logs:
+
+```bash
+sudo journalctl -u miniailive-server -n 50 --no-pager
+```
+
+| Problem | What to do |
+|---|---|
+| `Connection refused` | Wait 10 seconds, then check `systemctl status miniailive-server` |
+| `Address already in use` in the logs | Another program uses port 9092. Change the port as shown above |
+| `Unsupported file` or `Unable to locate package` during install | Run the command from the folder that holds the `.deb`, and keep the `./` |
+| `LICENSE_REJECTED` | Repeat Step 6 and check that the key was made for that exact device code |
+| Web page does not open | Keep the SSH tunnel window open and use `http://`, not `https://` |
+
+If it still fails, send the log output to the person who gave you this package.
