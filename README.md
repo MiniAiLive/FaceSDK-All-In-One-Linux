@@ -262,5 +262,3 @@ sudo journalctl -u miniailive-server -n 50 --no-pager
 | `Unsupported file` or `Unable to locate package` during install | Run the command from the folder that holds the `.deb`, and keep the `./` |
 | `LICENSE_REJECTED` | Repeat Step 6 and check that the key was made for that exact device code |
 | Web page does not open | Keep the SSH tunnel window open and use `http://`, not `https://` |
-
-If it still fails, send the log output to the person who gave you this package.
