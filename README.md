@@ -87,6 +87,7 @@ Example reply:
 ```json
 {"device": "MAIMC.xxxxxxxx"}
 ```
+<img width="815" height="489" alt="002" src="https://github.com/user-attachments/assets/dcd929e5-fc84-4df7-9535-aec4a671e1c6" />
 
 If the connection is refused, wait 10 seconds and try again.
 
@@ -104,6 +105,7 @@ Replace `MAI1.your-key` with the real key:
 curl -s -X POST http://127.0.0.1:9092/api/v1/license/activate \
   -H 'Content-Type: text/plain' --data-binary 'MAI1.your-key'
 ```
+<img width="852" height="488" alt="003" src="https://github.com/user-attachments/assets/87b11bdd-ee67-4d5d-8685-cda75b19a43d" />
 
 The reply should contain `"activated": true`. The key is saved, so you only do this once.
 
